@@ -1,84 +1,81 @@
 # ML Algorithms from Scratch 🤖
 
-Implementaciones de algoritmos de aprendizaje máquina construidas **desde cero en Python puro**, sin usar librerías de ML como scikit-learn. Desarrolladas durante el 5to semestre en la carrera de Ingeniería en Computación, Facultad de Ingeniería Mecánica y Eléctrica, Universidad de Colima.
+Machine learning algorithms built **from scratch in pure Python**, without using ML libraries like scikit-learn. Developed during the 5th semester of Intelligent Computing Engineering (Ingeniería en Computación Inteligente) at the Facultad de Ingeniería Mecánica y Eléctrica, Universidad de Colima.
 
-El objetivo de cada implementación fue entender la matemática detrás del algoritmo antes de usar herramientas de alto nivel.
+The goal of each implementation was to understand the math behind the algorithm before relying on high-level tools.
 
 ---
 
-## Algoritmos implementados
+## Algorithms
 
-### Supervisados (`supervised/`)
+### Supervised (`supervised/`)
 
-| Archivo | Algoritmo | Dataset compatible |
+| File | Algorithm | Compatible dataset |
 |---|---|---|
-| `KNN.py` | K-Nearest Neighbors | Cualquier CSV numérico |
-| `SVM_general.py` | Support Vector Machine (hiperplano óptimo) | Cualquier CSV con 2 clases |
-| `SVM1.py` | SVM — versión inicial con datos fijos | — (datos hardcodeados) |
-| `SVM_CG.py` | SVM — búsqueda de puntos de soporte | — (datos hardcodeados) |
-| `OneR.py` | One Rule (OneR) | Cualquier CSV categórico |
+| `KNN.py` | K-Nearest Neighbors | Any numerical CSV |
+| `SVM_general.py` | Support Vector Machine (optimal hyperplane) | Any CSV with 2 classes |
+| `OneR.py` | One Rule (OneR) | Any categorical CSV |
 
-### No supervisados (`unsupervised/`)
+### Unsupervised (`unsupervised/`)
 
-| Archivo | Algoritmo | Dataset compatible |
+| File | Algorithm | Compatible dataset |
 |---|---|---|
 | `Kmedias.py` | K-Means Clustering | `Iris.csv` |
-| `DBSCAN.py` | Density-Based Spatial Clustering | Cualquier CSV numérico |
+| `DBSCAN.py` | Density-Based Spatial Clustering | Any numerical CSV |
 
 ---
 
-## Detalles por algoritmo
+## Algorithm details
 
 ### KNN — K-Nearest Neighbors
-Clasificador que dado un nuevo punto calcula su distancia euclidiana a todos los ejemplos del dataset y asigna la clase más frecuente entre los K vecinos más cercanos. El programa es interactivo: solicita el archivo CSV, las características a usar, el valor de K y los datos del nuevo punto a clasificar.
+Given a new data point, computes its Euclidean distance to every example in the dataset and assigns the most frequent class among the K nearest neighbors. Interactive: prompts for the CSV file, features to use, K value, and the new point to classify.
 
-**Entrada:** archivo CSV + características + K + dato nuevo  
-**Salida:** clase predicha para el nuevo dato
+**Input:** CSV file + features + K + new data point  
+**Output:** predicted class for the new point
 
 ### SVM — Support Vector Machine
-Implementación del hiperplano de máximo margen para clasificación binaria. El algoritmo:
-1. Calcula las distancias entre todos los puntos de ambas clases.
-2. Identifica los 3 puntos de soporte (los más cercanos entre clases).
-3. Resuelve el sistema de ecuaciones con `numpy.linalg.solve` para obtener los coeficientes del hiperplano separador.
+Binary classification via maximum-margin hyperplane. The algorithm:
+1. Computes distances between all points of both classes.
+2. Identifies the 3 support points (closest across classes).
+3. Solves the resulting system of equations with `numpy.linalg.solve` to obtain the separating hyperplane coefficients.
 
-`SVM_CG.py` y `SVM1.py` son versiones de desarrollo con datos hardcodeados.  
-`SVM_general.py` es la versión final generalizada que acepta cualquier CSV con 2 clases.
+> **Note:** Assumes linearly separable 2D data. Built for educational purposes to understand the mathematical foundation of SVMs. For production use, see `sklearn.svm.SVC`.
 
-**Entrada:** archivo CSV + nombre del atributo clase + nombres de las 2 clases  
-**Salida:** coeficientes del hiperplano `[w1, w2, b]`
+**Input:** CSV file + class attribute name + names of the 2 classes  
+**Output:** hyperplane coefficients `[w1, w2, b]`
 
 ### OneR
-Genera una regla de clasificación basada en el atributo con menor error. Discretiza las características numéricas en etiquetas y para cada etiqueta asigna la clase más frecuente. Elige el atributo que produce menos errores de clasificación.
+Generates a single classification rule based on the attribute with the lowest error rate. Discretizes numerical features into bins and assigns the most frequent class per bin. Selects the attribute that produces the fewest classification errors.
 
-**Entrada:** archivo CSV + características + clase + número de etiquetas  
-**Salida:** atributo regla + mapeo etiqueta → clase
+**Input:** CSV file + features + class attribute + number of bins  
+**Output:** rule attribute + bin → class mapping
 
 ### K-Means Clustering
-Agrupa los datos en K clusters iterativamente. Separa el dataset en 80% entrenamiento / 20% prueba, selecciona centroides iniciales al azar y los recalcula hasta convergencia (tolerancia < 0.001). Finalmente evalúa el porcentaje de efectividad sobre los datos de prueba.
+Iteratively groups data into K clusters. Splits the dataset 80/20 into training and test sets, picks random initial centroids, and recalculates them until convergence (tolerance < 0.001). Evaluates classification accuracy on the test set.
 
-**Dataset:** `Iris.csv` (hardcodeado, modificable en el código)  
-**Salida:** centroides finales + asignación de puntos de prueba + % efectividad
+**Dataset:** `Iris.csv` (hardcoded, editable in source)  
+**Output:** final centroids + test point assignments + accuracy %
 
 ### DBSCAN
-Algoritmo de clustering basado en densidad. Clasifica cada punto como *central*, *fronterizo* o *ruido* según un radio epsilon y un tamaño mínimo de vecindad. No requiere definir K de antemano.
+Density-based clustering algorithm. Classifies each point as *core*, *border*, or *noise* based on a radius epsilon and a minimum neighborhood size. Does not require defining K in advance.
 
-**Entrada:** archivo CSV + características + tamaño mínimo + epsilon  
-**Salida:** clusters encontrados con sus elementos
+**Input:** CSV file + features + minimum size + epsilon  
+**Output:** discovered clusters with their elements
 
 ---
 
-## Datasets incluidos (`datasets/`)
+## Included datasets (`datasets/`)
 
-| Archivo | Descripción |
+| File | Description |
 |---|---|
-| `Iris.csv` | Dataset clásico de clasificación de flores (150 muestras, 3 clases) |
-| `wine.csv` | Dataset de clasificación de vinos por características químicas |
-| `bill.csv` | Dataset de propinas en restaurantes |
-| `ESL.csv` | Dataset auxiliar pequeño |
+| `Iris.csv` | Classic flower classification dataset (150 samples, 3 classes) |
+| `wine.csv` | Wine classification by chemical features |
+| `bill.csv` | Restaurant tipping dataset |
+| `ESL.csv` | Small auxiliary dataset |
 
 ---
 
-## Requisitos
+## Requirements
 
 ```
 Python 3.8+
@@ -86,16 +83,15 @@ pandas
 numpy
 ```
 
-Instalación:
 ```bash
 pip install pandas numpy
 ```
 
 ---
 
-## Uso rápido
+## Quick start
 
-La mayoría de los programas son interactivos. Ejemplo con KNN:
+Most programs are interactive. Example with KNN:
 
 ```bash
 cd supervised
@@ -110,7 +106,7 @@ python KNN.py
 
 ---
 
-## Estructura del proyecto
+## Project structure
 
 ```
 ml-algorithms-from-scratch/
@@ -123,8 +119,6 @@ ml-algorithms-from-scratch/
 ├── supervised/
 │   ├── KNN.py
 │   ├── OneR.py
-│   ├── SVM1.py
-│   ├── SVM_CG.py
 │   └── SVM_general.py
 └── unsupervised/
     ├── Kmedias.py
@@ -133,7 +127,7 @@ ml-algorithms-from-scratch/
 
 ---
 
-## Contexto académico
+## Academic context
 
-Desarrollado en la materia de **Aprendizaje Máquina**, 5to semestre — Ingeniería en Computación  
+Developed for the **Machine Learning** course, 5th semester — Ingeniería en Computación Inteligente  
 Facultad de Ingeniería Mecánica y Eléctrica, Universidad de Colima · 2024
